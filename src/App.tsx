@@ -51,7 +51,7 @@ import imgJagermeister from "@/imports/web/jagermeister.webp";
 import imgMiamiNight from "@/imports/web/miami-night.webp";
 import imgMargarita from "@/imports/web/margarita-tequila.webp";
 import imgCremosoBaileys from "@/imports/web/cremoso-baileys.webp";
-import imgChicle from "@/imports/web/chicle.webp";
+import imgMangomaracuya from "@/imports/web/mangomaracuya.webp";
 import imgMangomanzana from "@/imports/web/mangomanzana.webp";
 import imgFrutosRojosGomas from "@/imports/web/frutos-rojos-gomas.webp";
 import imgJagermeisterGomas from "@/imports/web/jagermeister-gomas.webp";
@@ -63,7 +63,7 @@ import imgMoraAzulGomas from "@/imports/web/mora-azul-gomas.webp";
 import imgNocheArdienteGomas from "@/imports/web/noche-ardiente-gomas.webp";
 import imgPanteraRosaGomas from "@/imports/web/pantera-rosa-gomas.webp";
 import imgSmirnoffGomas from "@/imports/web/smirnoff-gomas.webp";
-import imgChicleGomas from "@/imports/web/chicle-gomas.webp";
+import imgMangomaracuyaGomas from "@/imports/web/mangomaracuya-gomas.webp";
 import imgFrutosIntensosGomas from "@/imports/web/frutos-intensos-gomas.webp";
 import imgCremososOreoChocorramo from "@/imports/web/cremosos-oreo-chocorramo.webp";
 import imgCremososCafeMilo from "@/imports/web/cremosos-cafe-milo.webp";
@@ -224,18 +224,18 @@ const conSinLicor = (price: number): Variant[] => [
   { id: "con", label: "Con licor", price },
   { id: "sin", label: "Sin licor", price },
 ];
-// Precios de la carta: GOMAS 15K · GOMAS, PERLAS EXPLOSIVAS, FRUTAS 18K
+// Precios de la carta: GOMAS 15K · GOMAS, PERLAS EXPLOSIVAS, FRUTAS 20K
 const GRANIZADO_VARIANTS: Variant[] = [
   { id: "gomas", label: "Con gomas", price: K(15) },
-  { id: "full", label: "Gomas, perlas explosivas y frutas", price: K(18) },
+  { id: "full", label: "Gomas, perlas explosivas y frutas", price: K(20) },
 ];
 
 const recommended: Product[] = [
-  { id: "rec-pocima", name: "LA POCIMA", photo: imgPocima, tall: true, glow: true, badge: "Granizado Fest 2026", context: "Recomendado", desc: "Mango biche manzana, Tequila, Four Loko, Jäger, Smirnoff Tamarindo", variants: single(K(20)) },
-  { id: "rec-combi", name: "LA COMBI COMPLETA", photo: imgCombi, tall: true, glow: true, context: "Recomendado", desc: "Combinación deliciosa de todos los sabores", variants: single(K(20)) },
-  { id: "rec-mexicano", name: "MEXICANO", photo: imgMexicano, tall: true, glow: true, badge: "Con o sin licor", context: "Recomendado", desc: "Tequila, Smirnoff de limón y chamoy", variants: single(K(20)) },
-  { id: "rec-mangonada", name: "MANGONADA", photo: imgMangonada, tall: true, glow: true, badge: "Con o sin licor", context: "Recomendado", desc: "Michelada con salsa de chamoy mexicana, tajín y gomas enchiladas", variants: conSinLicor(K(20)) },
-  { id: "rec-fresada", name: "FRESADA", photo: imgFresada, tall: true, glow: true, badge: "Con o sin licor", context: "Recomendado", desc: "Granizado de fresa con chamoy, tajín y gomas enchiladas", variants: conSinLicor(K(20)) },
+  { id: "rec-pocima", name: "LA POCIMA", photo: imgPocima, tall: true, glow: true, badge: "Granizado Fest 2026", context: "Recomendado", desc: "Mango biche manzana, Tequila, Four Loko, Jäger, Smirnoff Tamarindo", variants: single(K(22)) },
+  { id: "rec-combi", name: "LA COMBI COMPLETA", photo: imgCombi, tall: true, glow: true, context: "Recomendado", desc: "Combinación deliciosa de todos los sabores", variants: single(K(22)) },
+  { id: "rec-mexicano", name: "MEXICANO", photo: imgMexicano, tall: true, glow: true, badge: "Con o sin licor", context: "Recomendado", desc: "Tequila, Smirnoff de limón y chamoy", variants: single(K(22)) },
+  { id: "rec-mangonada", name: "MANGONADA", photo: imgMangonada, tall: true, glow: true, badge: "Con o sin licor", context: "Recomendado", desc: "Michelada con salsa de chamoy mexicana, tajín y gomas enchiladas", variants: conSinLicor(K(22)) },
+  { id: "rec-fresada", name: "FRESADA", photo: imgFresada, tall: true, glow: true, badge: "Con o sin licor", context: "Recomendado", desc: "Granizado de fresa con chamoy, tajín y gomas enchiladas", variants: conSinLicor(K(22)) },
 ];
 
 const granizado = (id: string, name: string, desc: string, photo: string, context: string, idlePhoto: string, gomasPhoto: string): Product => ({
@@ -271,22 +271,22 @@ const granizadoCategories: { id: string; label: string; items: Product[] }[] = [
     label: "Sin licor",
     items: [
       granizado("gs-frutos-intensos", "FRUTOS INTENSOS", "Fresa, Bombombun", imgFrutosIntensos, "Granizado sin licor", imgFrutosIntensosGomas, imgFrutosIntensosGomas),
-      granizado("gs-chicle", "CHICLE", "Sirope de chicle", imgChicle, "Granizado sin licor", imgChicleGomas, imgChicleGomas),
+      granizado("gs-mangomaracuya", "MANGOMARACUYA", "Sirope de mango y maracuyá", imgMangomaracuya, "Granizado sin licor", imgMangomaracuyaGomas, imgMangomaracuyaGomas),
     ],
   },
   {
     id: "cremosos",
     label: "Cremosos",
     items: [
-      { id: "cr-baileys", name: "CREMOSO DE BAILEYS", desc: "Licor de café, Baileys, Amaretto", photo: imgCremosoBaileys, context: "Cremoso", variants: single(K(18)) },
+      { id: "cr-baileys", name: "CREMOSO DE BAILEYS", desc: "Licor de café, Baileys, Amaretto", photo: imgCremosoBaileys, context: "Cremoso", variants: single(K(20)) },
     ],
   },
   {
     id: "cremososSinLicor",
     label: "CREMOSOS SIN LICOR",
     items: [
-      { id: "cr-oreo-chocorramo", name: "OREO & CHOCORRAMO", desc: "Oreo · Chocorramo", photo: imgCremososOreoChocorramo, context: "Cremoso", variants: ["Oreo", "Chocorramo"].map((f) => ({ id: f.toLowerCase(), label: f, price: K(18) })) },
-      { id: "cr-cafe-milo", name: "CAFÉ & MILO", desc: "Café · Milo", photo: imgCremososCafeMilo, context: "Cremoso", variants: ["Café", "Milo"].map((f) => ({ id: f.toLowerCase(), label: f, price: K(18) })) },
+      { id: "cr-oreo-chocorramo", name: "OREO & CHOCORRAMO", desc: "Oreo · Chocorramo", photo: imgCremososOreoChocorramo, context: "Cremoso", variants: ["Oreo", "Chocorramo"].map((f) => ({ id: f.toLowerCase(), label: f, price: K(20) })) },
+      { id: "cr-cafe-milo", name: "CAFÉ & MILO", desc: "Café · Milo", photo: imgCremososCafeMilo, context: "Cremoso", variants: ["Café", "Milo"].map((f) => ({ id: f.toLowerCase(), label: f, price: K(20) })) },
     ],
   },
   {
@@ -301,7 +301,7 @@ const granizadoCategories: { id: string; label: string; items: Product[] }[] = [
 ];
 
 // ── promociones ──────────────────────────────────────────────────────────────
-type Promo = { day: string; weekday: number; photo: string; color: string; alt: string; product: Product | null };
+type Promo = { day: string; weekday: number; photo: string; color: string; alt: string; imageFit?: "contain"; aspectRatio?: string; product: Product | null };
 
 const promos: Promo[] = [
   {
@@ -309,7 +309,8 @@ const promos: Promo[] = [
     weekday: 5,
     photo: promoViernes,
     color: "#FF00FF",
-    alt: "Viernes de promo: 2 granizados por $20.000, 3 por $30.000, 4 por $40.000. Solo gomas.",
+    alt: "Viernes de promo: 2 granizados por $24.000, 3 por $36.000, 4 por $48.000. Solo gomas.",
+    imageFit: "contain",
     product: {
       id: "promo-viernes",
       name: "PROMO VIERNES · GRANIZADOS CON GOMAS",
@@ -317,9 +318,9 @@ const promos: Promo[] = [
       context: "Promo viernes",
       photo: promoViernes,
       variants: [
-        { id: "2", label: "2 granizados", price: K(20) },
-        { id: "3", label: "3 granizados", price: K(30) },
-        { id: "4", label: "4 granizados", price: K(40) },
+        { id: "2", label: "2 granizados", price: K(24) },
+        { id: "3", label: "3 granizados", price: K(36) },
+        { id: "4", label: "4 granizados", price: K(48) },
       ],
     },
   },
@@ -328,14 +329,16 @@ const promos: Promo[] = [
     weekday: 2,
     photo: promoMartes,
     color: "#FF00FF",
-    alt: "Martes de promo en cremosos: 2 por $30.000. Sabores Milo, Café, Oreo, Chocorramo y Baileys.",
+    alt: "Martes de promo en cremosos: 2 por $35.000. Sabores Milo, Café, Oreo, Chocorramo y Baileys.",
+    imageFit: "contain",
+    aspectRatio: "3 / 4",
     product: {
       id: "promo-martes",
       name: "PROMO MARTES · 2 CREMOSOS",
       desc: "Sabores: Milo, Café, Oreo, Chocorramo o Baileys. Escribe los sabores en las notas del pedido.",
       context: "Promo martes",
       photo: promoMartes,
-      variants: single(K(30)),
+      variants: single(K(35)),
     },
   },
   {
@@ -821,7 +824,8 @@ function PromoCard({ promo, onAdd }: { promo: Promo; onAdd: AddHandler }) {
   return (
     <article className="promo-card" style={style}>
       <span className="promo-day">{promo.day}</span>
-      <span className="promo-image">
+      <span className={`promo-image${promo.imageFit === "contain" ? " promo-image--contain" : ""}`}
+        style={promo.aspectRatio ? { aspectRatio: promo.aspectRatio } : undefined}>
         <img src={promo.photo} alt={promo.alt} width={320} height={420} loading="lazy" decoding="async" />
       </span>
       {promo.product && (
@@ -1015,9 +1019,9 @@ function SectionMenu({ onAdd }: { onAdd: AddHandler }) {
                 <h3 className="price-notice-title">PRECIOS GRANIZADOS (VASO 14 ONZAS)</h3>
                 <dl className="price-notice-list">
                   <div><dt>Gomas</dt><dd>15K</dd></div>
-                  <div><dt>Gomas, perlas explosivas, frutas</dt><dd>18K</dd></div>
-                  <div><dt>Cremosos</dt><dd>18K</dd></div>
-                  <div><dt>Recomendados</dt><dd>20K</dd></div>
+                  <div><dt>Gomas, perlas explosivas, frutas</dt><dd>20K</dd></div>
+                  <div><dt>Cremosos</dt><dd>20K</dd></div>
+                  <div><dt>Recomendados</dt><dd>22K</dd></div>
                 </dl>
               </div>
 

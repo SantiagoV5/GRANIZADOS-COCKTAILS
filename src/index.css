@@ -696,8 +696,10 @@ button svg, a svg { flex-shrink: 0; }
   transition: transform .35s var(--ease-out), box-shadow .35s;
 }
 .promo-image img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .6s var(--ease-out); }
+.promo-image--contain img { object-fit: contain; }
 .promo-card:hover .promo-image { transform: translateY(-4px); box-shadow: 0 10px 30px color-mix(in srgb, var(--promo-color) 45%, transparent); }
 .promo-card:hover .promo-image img { transform: scale(1.05); }
+.promo-card:hover .promo-image--contain img { transform: none; }
 .promo-card:active .promo-image { transform: scale(.98); }
 .promo-add { align-self: flex-start; }
 .promo-card:hover .promo-add { background: var(--accent-fill); color: #fff; box-shadow: var(--neon-fucsia); }

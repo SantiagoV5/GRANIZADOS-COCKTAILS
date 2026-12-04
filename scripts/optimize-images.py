@@ -33,7 +33,6 @@ IMAGES = {
     "MIAMI_NIGHT.png": ("miami-night", 600),
     "MARGARITA_TEQUILA.png": ("margarita-tequila", 600),
     "CREMOSO_BAILEYS.jpeg": ("cremoso-baileys", 600),
-    "CHICLE.png": ("chicle", 600),
     "MANGOMANZANA.png": ("mangomanzana", 600),
     # íconos (transparentes, se usan como máscara/filtro)
     "casa.png": ("icon-casa", 96),
